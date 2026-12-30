@@ -18,7 +18,6 @@ const turndownService = new TurndownService({
   bulletListMarker: "-",
 });
 
-// Configure Turndown rules to strip noise elements cleanly
 turndownService.remove(["script", "style", "noscript", "iframe", "svg", "nav", "footer"]);
 
 async function parsePdfBuffer(buffer: Buffer): Promise<string> {
@@ -200,7 +199,6 @@ export async function fetchSource(
   let title = "Web Source";
   let text = "";
 
-  // Handle PDF files directly
   if (
     contentType.includes("application/pdf") ||
     url.toLowerCase().endsWith(".pdf")
@@ -208,7 +206,6 @@ export async function fetchSource(
     title = `PDF Document (${url.split("/").pop() || "Report"})`;
     text = await parsePdfBuffer(buffer!);
   } else {
-    // Handle HTML pages
     const html = buffer!.toString("utf8");
     const $ = cheerio.load(html);
 
@@ -230,7 +227,6 @@ export async function fetchSource(
 
     title = $("title").first().text().trim() || "Untitled source";
 
-    // Clean up unnecessary boilerplate before markdown conversion
     $(
       "script, style, noscript, svg, iframe, nav, footer, header, .mw-editsection, .reflist, .navbox, #mw-navigation, #siteSub, #contentSub, .ads, .cookie-banner"
     ).remove();
@@ -247,7 +243,6 @@ export async function fetchSource(
       text = $("body").text().replace(/\s+/g, " ").trim();
     }
 
-    // If page links to attached PDFs, parse top PDF text and append
     if (pdfLinks.length > 0) {
       for (const pdfUrl of pdfLinks.slice(0, 2)) {
         try {

@@ -13,7 +13,6 @@ export function isPublicUrl(value: string): boolean {
     // A trailing dot ("localhost.") is the same fully-qualified name to the resolver.
     const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.+$/, "");
 
-    // Check domain extensions / hostnames known to be internal/private
     if (
       host === "localhost" ||
       host.endsWith(".localhost") ||
@@ -25,7 +24,6 @@ export function isPublicUrl(value: string): boolean {
       return false;
     }
 
-    // Try parsing as IP address (v4 or v6) using ipaddr.js
     if (ipaddr.isValid(host)) {
       let addr = ipaddr.parse(host);
       // ::ffff:127.0.0.1 would otherwise report "ipv4Mapped" and skip the IPv4 checks.
@@ -34,7 +32,6 @@ export function isPublicUrl(value: string): boolean {
       }
       const rangeName = addr.range() as string;
 
-      // Block non-unicast or private IP ranges
       if (
         rangeName === "loopback" ||
         rangeName === "private" ||
@@ -432,7 +429,6 @@ function generateCandidateQueries(query: string): string[] {
     }
   }
 
-  // Clean keywords without conversational fillers
   const stopwords = new Set([
     "research", "find", "come", "up", "with", "a", "number", "for", "their",
     "and", "the", "of", "in", "to", "about", "give", "me", "tell", "what", "is", "how", "does",
@@ -463,7 +459,6 @@ function generateCandidateQueries(query: string): string[] {
     }
   }
 
-  // Direct original query
   if (!candidates.includes(query)) {
     candidates.push(query);
   }
@@ -605,7 +600,6 @@ function rankAndFilterSources(
   const scored = urls
     .filter((url) => {
       const lower = url.toLowerCase();
-      // Filter out code repositories unless explicit
       if ((lower.includes("github.com") || lower.includes("gitlab.com")) && !isCodeQuery) {
         return false;
       }
@@ -613,7 +607,6 @@ function rankAndFilterSources(
       if (lower.includes("mr-73") || lower.includes("montreal_metro")) {
         return false;
       }
-      // Filter out internal/staging testing environments
       if (lower.includes("-uat.") || lower.includes(".uat.") || lower.includes("staging.")) {
         return false;
       }
@@ -669,7 +662,6 @@ function rankAndFilterSources(
       return { url, score };
     });
 
-  // Sort descending by score
   scored.sort((a, b) => b.score - a.score);
 
   return Array.from(new Set(scored.map((s) => s.url)));
@@ -682,7 +674,6 @@ export async function searchWebSources(
   const urls: string[] = [];
   const candidateQueries = generateCandidateQueries(query);
 
-  // Check if query matched any known Univers client entity
   const lowerQuery = query.toLowerCase();
   let matchedEntity:
     | (typeof UNIVERS_CLIENT_ENTITIES)[string]
