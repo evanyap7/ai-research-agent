@@ -21,7 +21,6 @@ export async function POST(request: Request) {
   try {
     const body = requestSchema.parse(await request.json());
 
-    // Resolve API key from body, Groq environment variables, or Gemini environment variables
     const groqKey =
       (body.apiKey && body.apiKey.startsWith("gsk_") ? body.apiKey : null) ||
       process.env.GROQ_API_KEY ||
@@ -74,7 +73,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Limit to top 4 working sources and re-index cleanly as S1, S2, S3...
     const sources = successfulSources
       .slice(0, 4)
       .map((source, index) => ({

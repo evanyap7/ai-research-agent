@@ -197,7 +197,6 @@ export default function Home() {
     if (savedKey) setApiKey(savedKey);
   }, []);
 
-  // Multi-step loading progression effect
   useEffect(() => {
     let interval: NodeJS.Timeout;
     if (loading) {
@@ -326,16 +325,13 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#06080e] text-slate-100 flex flex-col justify-between overflow-x-hidden ambient-glow">
-      {/* Background Decorative Energy Auroras */}
       <div className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-[1100px] h-[450px] bg-gradient-to-b from-emerald-500/15 via-cyan-500/10 to-transparent blur-3xl opacity-75" />
       <div className="pointer-events-none absolute top-96 -left-64 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl" />
       <div className="pointer-events-none absolute top-96 -right-64 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl" />
 
-      {/* Top Univers Navigation Bar */}
       <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#06080e]/85 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center space-x-3.5">
-            {/* Univers Energy Logo Symbol */}
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-400 via-teal-500 to-cyan-400 p-[1.5px] shadow-lg shadow-emerald-500/20">
               <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-[#070b14]">
                 <Zap className="h-4 w-4 text-emerald-400" />
@@ -357,7 +353,6 @@ export default function Home() {
           </div>
 
           <div className="flex items-center space-x-3">
-            {/* Univers Live Knowledge Badge */}
             <div className="hidden md:flex items-center space-x-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
@@ -366,7 +361,6 @@ export default function Home() {
               <span>Client entity map • Public reports</span>
             </div>
 
-            {/* Developed by Evan Yap Link */}
             <a
               href="https://www.linkedin.com/in/evanyapzhikai/"
               target="_blank"
@@ -378,7 +372,6 @@ export default function Home() {
               <ExternalLink className="h-3 w-3 text-emerald-400/80 group-hover:text-emerald-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
-            {/* API Key Modal Button */}
             <button
               type="button"
               onClick={() => setShowSettingsModal(true)}
@@ -396,9 +389,7 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main Container */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
-        {/* Univers Hero Section */}
         <section className="mb-7 text-center sm:mb-9">
           <div className="inline-flex flex-wrap items-center justify-center gap-2.5 mb-3.5">
             <div className="inline-flex items-center space-x-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs text-emerald-300 backdrop-blur-md shadow-inner">
@@ -428,7 +419,6 @@ export default function Home() {
             Audit client sustainability disclosures, benchmark commercial HVAC/chiller plants, investigate port terminal operations (MTL, HACTL), and verify SBTi carbon targets against cited public disclosures.
           </p>
 
-          {/* Mode Switcher */}
           <div className="mx-auto mt-6 flex max-w-md rounded-2xl border border-white/10 bg-[#0a0f1c]/90 p-1.5 shadow-2xl backdrop-blur-md">
             <button
               type="button"
@@ -466,7 +456,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Univers Domain Filter Tabs */}
         <section className="mb-4">
           <div className="flex items-center justify-between mb-2 px-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
@@ -498,7 +487,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Search Command Center */}
         <section className="relative rounded-2xl border border-white/[0.12] bg-[#090d18]/95 p-4 shadow-2xl backdrop-blur-2xl transition-all sm:p-6 focus-within:border-emerald-500/60 focus-within:ring-1 focus-within:ring-emerald-500/40">
           <form onSubmit={runResearch} className="space-y-4">
             <div className="relative">
@@ -526,7 +514,6 @@ export default function Home() {
               />
             </div>
 
-            {/* Custom URLs Section (Collapsible) */}
             {showCustomUrls && (
               <div className="rounded-xl border border-white/10 bg-[#070a12]/80 p-3 text-xs transition-all">
                 <div className="flex items-center justify-between mb-1.5">
@@ -548,7 +535,6 @@ export default function Home() {
               </div>
             )}
 
-            {/* Form Action Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3">
               <div className="flex items-center space-x-2">
                 <button
@@ -611,7 +597,6 @@ export default function Home() {
           </form>
         </section>
 
-        {/* Univers Preset Query Card */}
         <section className="mt-4 flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-950/20 p-3 text-xs backdrop-blur-md">
           <div className="flex items-center space-x-2">
             <Sparkles className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -635,7 +620,6 @@ export default function Home() {
           </button>
         </section>
 
-        {/* Error Notification */}
         {error && (
           <div className="mt-6 flex items-start space-x-3 rounded-2xl border border-red-500/30 bg-red-950/40 p-4 text-red-200 backdrop-blur-md">
             <AlertCircle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" />
@@ -655,7 +639,6 @@ export default function Home() {
           </div>
         )}
 
-        {/* Multi-Step Pipeline Visualizer (When Loading) */}
         {loading && (
           <div className="mt-8 rounded-2xl border border-emerald-500/25 bg-[#090f1d]/90 p-6 shadow-2xl backdrop-blur-xl">
             <div className="flex items-center justify-between mb-4">
@@ -721,10 +704,8 @@ export default function Home() {
           </div>
         )}
 
-        {/* Results Section */}
         {data && (
           <section className="mt-8 space-y-6 animate-in fade-in-50 duration-500">
-            {/* Report Actions Header Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0a0f1c]/80 p-3.5 backdrop-blur-xl">
               <div className="flex items-center space-x-2.5">
                 <span className="rounded-lg bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 text-xs font-bold text-emerald-300 uppercase tracking-wider font-mono">
@@ -756,10 +737,8 @@ export default function Home() {
               </div>
             </div>
 
-            {/* TOPIC MODE SYNTHESIS */}
             {data.result.mode === "topic" && (
               <>
-                {/* Executive Answer Card */}
                 <div className="rounded-2xl border border-white/10 bg-[#090e1a]/95 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
                   <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
                     <div className="flex items-center space-x-2">
@@ -778,7 +757,6 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Key Grounded Findings Grid */}
                 {data.result.findings && data.result.findings.length > 0 && (
                   <div className="rounded-2xl border border-white/10 bg-[#090e1a]/95 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
                     <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
@@ -832,10 +810,8 @@ export default function Home() {
               </>
             )}
 
-            {/* CLAIM VERIFICATION MODE */}
             {data.result.mode === "claim" && (
               <>
-                {/* Hero Verdict Plaque */}
                 <div
                   className={`relative overflow-hidden rounded-2xl border p-6 sm:p-8 backdrop-blur-2xl shadow-2xl ${
                     data.result.verdict === "VERIFIED"
@@ -875,7 +851,6 @@ export default function Home() {
                       </h3>
                     </div>
 
-                    {/* Truth Gauge Meter */}
                     <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-black/40 p-4 min-w-[150px]">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Evidence Confidence
@@ -898,7 +873,6 @@ export default function Home() {
                     </div>
                   </div>
 
-                  {/* Verification Rationale */}
                   <div className="mt-6 border-t border-white/[0.08] pt-5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                       Step-by-Step Engineering Rationale
@@ -909,9 +883,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Evidence Dual Column Grid */}
                 <div className="grid gap-6 md:grid-cols-2">
-                  {/* Supporting Evidence */}
                   <div className="rounded-2xl border border-emerald-500/20 bg-[#071216]/80 p-6 backdrop-blur-xl">
                     <div className="flex items-center space-x-2 border-b border-emerald-500/20 pb-3">
                       <CheckCircle2 className="h-4 w-4 text-emerald-400" />
@@ -953,7 +925,6 @@ export default function Home() {
                     )}
                   </div>
 
-                  {/* Contradicting Evidence */}
                   <div className="rounded-2xl border border-rose-500/20 bg-[#140a10]/80 p-6 backdrop-blur-xl">
                     <div className="flex items-center space-x-2 border-b border-rose-500/20 pb-3">
                       <XCircle className="h-4 w-4 text-rose-400" />
@@ -998,7 +969,6 @@ export default function Home() {
               </>
             )}
 
-            {/* Limitations & Data Gaps Section */}
             {data.result.limitations && data.result.limitations.length > 0 && (
               <div className="rounded-2xl border border-amber-500/20 bg-[#120e06]/80 p-5 backdrop-blur-xl">
                 <div className="flex items-center space-x-2">
@@ -1015,7 +985,6 @@ export default function Home() {
               </div>
             )}
 
-            {/* Retrieved Disclosures & Sources Grid */}
             {data.sources && data.sources.length > 0 && (
               <div className="rounded-2xl border border-white/10 bg-[#090e1a]/95 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
                 <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
@@ -1092,7 +1061,6 @@ export default function Home() {
         )}
       </main>
 
-      {/* Univers Footer */}
       <footer className="mt-16 border-t border-white/[0.07] py-6 text-center text-xs text-slate-500">
         <div className="mx-auto max-w-5xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>© 2026 Univers Intelligence Hub. Dedicated to client decarbonization & energy efficiency.</p>
@@ -1111,7 +1079,6 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* Interactive Source Inspector Modal */}
       {selectedSource && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-in fade-in-50">
           <div className="max-h-[85vh] w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#090e1a] shadow-2xl flex flex-col">
@@ -1181,7 +1148,6 @@ export default function Home() {
         </div>
       )}
 
-      {/* Settings / API Key Modal */}
       {showSettingsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-in fade-in-50">
           <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#090e1a] p-6 shadow-2xl">

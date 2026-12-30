@@ -19,7 +19,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom modern sleek scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -38,14 +37,12 @@ body {
   background: #334155;
 }
 
-/* Ambient glow utility */
 .ambient-glow {
   background: radial-gradient(circle at 50% -20%, rgba(99, 102, 241, 0.15), transparent 70%),
               radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.08), transparent 50%),
               radial-gradient(circle at 15% 40%, rgba(168, 85, 247, 0.08), transparent 50%);
 }
 
-/* Shimmer pulse effect for loading states */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -61,7 +58,6 @@ body {
   animation: shimmer 2s infinite linear;
 }
 
-/* Markdown prose enhancements */
 .prose-custom h1 {
   font-size: 1.5rem;
   font-weight: 700;
