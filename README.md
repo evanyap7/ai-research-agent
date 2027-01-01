@@ -1,6 +1,6 @@
-# AI Research Agent
+# ESG Research Agent
 
-A source-grounded research tool for energy engineers and decarbonisation consultants. For each question it retrieves public webpages and PDFs, then answers **using only that retrieved material**, with source-level citations, structured findings and an explicit list of limitations.
+A source-grounded research tool for energy consultants. For each question it retrieves public webpages and PDFs, then answers **using only that retrieved material**, with source-level citations, structured findings and an explicit list of limitations.
 
 Built during my Univers internship.
 
